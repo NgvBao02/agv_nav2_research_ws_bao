@@ -22,25 +22,31 @@ nó trên toàn `src/`; mở thêm phạm vi khi kết quả vượt ra ngoài p
 ├── results/                            # dataset hiện hành và snapshot
 ├── file_3D/                            # STEP cơ khí gốc
 ├── REFERENCES/                         # tài liệu tham khảo
-├── bao_Rev_ecit_2026/                  # bản thảo REV-ECIT
-└── final_bao_ICEEIS/                   # bản thảo/bài báo ICEEIS
+└── Viet_bao/
+    ├── bao_Rev_ecit_2026/               # bản thảo REV-ECIT
+    ├── final_bao_ICEEIS/                # bản thảo/bài báo ICEEIS
+    └── journal/                         # bản thảo PSTMO ver12–ver16
 ```
 
 ## Nguồn sự thật theo chủ đề
 
-| Chủ đề                                                   | Nguồn ưu tiên                                                                                                                               |
-| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hình học, tìm ứng viên, G², DP, time parameterization | `src/adaptive_pivot_g2/include/` và `src/adaptive_pivot_g2/src/`                                                                          |
-| Hành vi plugin PSTMO/Hybrid                                | `src/adaptive_pivot_g2_nav2/`                                                                                                                |
-| Tham số Nav2 đang chạy                                   | `src/vacuum_robot_gazebo/config/nav2_params.yaml`                                                                                            |
-| Planner/smoother/environment hỗ trợ                       | catalog trong`src/adaptive_pivot_g2_rviz/include/` và `nav2_params.yaml`                                                                  |
-| Metric và giao thức benchmark                             | `src/adaptive_pivot_g2_benchmark/`                                                                                                           |
-| Robot mô phỏng, sensor, bridge                            | `src/vacuum_robot_gazebo/models/`, `urdf/`, `config/bridge.yaml`                                                                         |
-| World/map                                                   | `src/vacuum_robot_gazebo/worlds/` và `maps/` cùng basename                                                                               |
-| Kết quả dùng để báo cáo                              | `results/README.md`, rồi README/aggregate của đúng cohort                                                                                |
-| Cách dựng báo cáo                                       | README hồ sơ tương ứng và script trong`tools/`                                                                                         |
-| Thư viện nguồn theo journal ver12                       | `REFERENCES/README.md`, `REFERENCES/TAI_LIEU_THAM_KHAO_VER12.md` và `tools/sync_references_ver12.py`; `REFERENCES/VER12/` chứa tệp thực đánh số theo bài; `--archive` sinh ZIP độc lập cục bộ (không lưu Git); mã tệp ở cấp cha theo corpus lịch sử |
-| Cohort journal lặp                                         | `tools/run_journal_repeatability_study.py`, `tools/analyze_journal_repeatability.py` và `results/pstmo_journal_repeatability_20261011/` |
+| Chủ đề                                                   | Nguồn ưu tiên                                                                                                                                                                                                                                                                   |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hình học, tìm ứng viên, G², DP, time parameterization | `src/adaptive_pivot_g2/include/` và `src/adaptive_pivot_g2/src/`                                                                                                                                                                                                              |
+| Hành vi plugin PSTMO/Hybrid                                | `src/adaptive_pivot_g2_nav2/`                                                                                                                                                                                                                                                    |
+| Tham số Nav2 đang chạy                                   | `src/vacuum_robot_gazebo/config/nav2_params.yaml`                                                                                                                                                                                                                                |
+| Planner/smoother/environment hỗ trợ                       | catalog trong`src/adaptive_pivot_g2_rviz/include/` và `nav2_params.yaml`                                                                                                                                                                                                      |
+| Metric và giao thức benchmark                             | `src/adaptive_pivot_g2_benchmark/`                                                                                                                                                                                                                                               |
+| Robot mô phỏng, sensor, bridge                            | `src/vacuum_robot_gazebo/models/`, `urdf/`, `config/bridge.yaml`                                                                                                                                                                                                             |
+| World/map                                                   | `src/vacuum_robot_gazebo/worlds/` và `maps/` cùng basename                                                                                                                                                                                                                   |
+| Kết quả dùng để báo cáo                              | `results/README.md`, rồi README/aggregate của đúng cohort                                                                                                                                                                                                                    |
+| Cách dựng báo cáo                                       | README hồ sơ tương ứng và script trong`tools/`                                                                                                                                                                                                                             |
+| Journal ver16 | [Hồ sơ kiểm toán](../../Viet_bao/journal/ver16/README.md), Word ver15, scripts/manuscript.py, evidence và ba bộ bổ sung trong results. Phân biệt giao thức v1 và v2. |
+| Journal ver15 | [README ver15](../../Viet_bao/journal/ver15/README.md), Word ver12 và ver13, `tools/build_journal_full_v15.py` cùng các hàm vẽ của ver14. Đủ 18 hình theo ver12, kiểm tra nguồn trong `verification.json`. |
+| Journal ver14                                               | [README ver14](../../Viet_bao/journal/ver14/README.md), Word ver13 và `tools/build_journal_full_v14.py`. Năm hình DrawingML dùng hình học PSTMO, bản đồ, dữ liệu khảo sát và bộ lặp.                                                                              |
+| Journal ver13                                               | [README ver13](../../Viet_bao/journal/ver13/README.md), Word ver12, `revision.md` và `tools/build_journal_full_v13.py`. Hai hình mới dùng dữ liệu lặp đã lưu. Số trích dẫn giữ như ver12.                                                                        |
+| Thư viện nguồn theo journal ver12                        | `REFERENCES/README.md`, `REFERENCES/TAI_LIEU_THAM_KHAO_VER12.md` và `tools/sync_references_ver12.py`; `REFERENCES/VER12/` chứa tệp thực đánh số theo bài; `--archive` sinh ZIP độc lập cục bộ (không lưu Git); mã tệp ở cấp cha theo corpus lịch sử |
+| Cohort journal lặp                                         | `tools/run_journal_repeatability_study.py`, `tools/analyze_journal_repeatability.py` và `results/pstmo_journal_repeatability_20261011/`                                                                                                                                     |
 
 ## Luồng chạy chính
 

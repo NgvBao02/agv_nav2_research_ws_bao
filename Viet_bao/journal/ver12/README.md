@@ -40,11 +40,13 @@ Chi tiết nằm trong báo cáo khoa học và [metadata nguồn](references.js
 
 ## Nguồn có thẩm quyền
 
-Nguồn Word là [ver11](../ver11/PSTMO_JOURNAL_VER11_FULL_MANUSCRIPT.docx), SHA-256
+Nguồn Word là ver11 tại commit `22c50d9`, SHA-256
 `debafc4f83a9b7a4dfd52230908cb37fac42ccfb5c23bebea45be996ce556fbc`.
 Không dựng lại ver11 bằng script cũ: việc đó có thể khôi phục Abstract tiếng
-Anh mà tác giả đã xóa. Hồ sơ dựng lịch sử trong thư mục ver11 được giữ nguyên
-như snapshot; hash Word thực tế mới là nguồn cho lần hiệu đính này.
+Anh mà tác giả đã xóa. Thư mục ver11 hiện chỉ còn trong lịch sử Git. Để dùng các lệnh dựng
+ver12 bên dưới, chạy trong một worktree tách biệt tại commit `22c50d9`
+có đầy đủ nguồn. [Ver13](../ver13/README.md) dùng trực tiếp Word ver12
+và không phụ thuộc vào các bản đã dọn.
 
 [baseline.json](baseline.json) khóa 109 tệp đầu vào được bảo vệ;
 [provenance.json](provenance.json) ghi hash nguồn dựng và đầu ra.

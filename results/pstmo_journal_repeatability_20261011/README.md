@@ -112,3 +112,7 @@ random-seed/noise injection, vật cản động, thay đổi tải, phép đo W
 thật. Cũng chưa có ablation nhân quả trên cùng commit cho DP, swept footprint
 và two-trim. Các thiếu sót này phải được nêu trong Abstract, Threats to
 Validity và Conclusion nếu bài được viết từ cohort này.
+
+## Lưu ý khi dùng lại
+
+Bộ này dùng ba vòng đọc có thể trùng mẫu. Trong 250 lượt, 198 sai số vị trí lưu khác phép đo từ mẫu cuối. Hiệu chỉnh không đổi nhãn. Không dùng bộ này để xác nhận dừng theo ba dấu thời gian mới. Xem [hồ sơ VER16](../../Viet_bao/journal/ver16/README.md).

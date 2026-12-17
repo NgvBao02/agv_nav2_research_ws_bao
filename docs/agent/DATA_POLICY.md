@@ -61,3 +61,7 @@ Thay đổi chính sách, nguồn báo cáo chính, cách đặt tên hoặc gia
 phải cập nhật đồng thời tệp này, `results/README.md` và các README cohort bị ảnh
 hưởng. Thay đổi vị trí artifact phải cập nhật mọi link liên quan và chạy
 `python3 tools/check_repository_docs.py`.
+
+## Các bộ dữ liệu VER16
+
+Ba snapshot pstmo_*_ver16_20261217 trong results lưu bản nén và băm từng tệp. Không thay thế lượt không đạt, không nội suy thời điểm dừng còn thiếu. Giữ riêng quan sát v1 theo vòng đọc, v2 theo ba dấu thời gian mới và bản ghi thiếu cấu hình. Xem [hồ sơ VER16](../../Viet_bao/journal/ver16/README.md).

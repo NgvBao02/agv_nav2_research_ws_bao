@@ -29,6 +29,20 @@ Không quét hoặc đọc toàn bộ repo trước mỗi task. Bắt đầu b�
 - Sửa robot/mô phỏng: ưu tiên `src/vacuum_robot_gazebo/`.
 - Sửa báo cáo: đọc README trong đúng thư mục báo cáo và script tạo báo cáo
   tương ứng; không mặc định đọc mọi PDF/DOCX.
+- Với [journal ver16](Viet_bao/journal/ver16/README.md), đọc báo cáo tái lập.
+  Dựng từ Word ver15 và evidence bằng scripts/manuscript.py, đối chiếu bằng
+  scripts/check_manuscript.py. Giữ riêng giao thức dừng theo vòng đọc và theo
+  dấu thời gian. Dùng scripts/archive.py unpack để kiểm tra và giải nén bộ bổ sung.
+- Với [journal ver15](Viet_bao/journal/ver15/README.md), giữ thứ tự 18 hình
+  của ver12 và dùng văn bản ver13. Dùng `tools/build_journal_full_v15.py --check`
+  để đối chiếu Word và dữ liệu. Kiểm tra hướng đầu, hướng đích, chiều đi và
+  khoảng cách nhãn trên PDF khi thay hình.
+- Với [journal ver14](Viet_bao/journal/ver14/README.md), năm hình là nhóm
+  Shape trong Word. Dùng `tools/build_journal_full_v14.py --check` để đối
+  chiếu bản dựng với Word ver13 và dữ liệu, xem lại PDF khi đổi hình.
+- Với [journal ver13](Viet_bao/journal/ver13/README.md), nguồn dựng là Word
+  ver12 và `revision.md` của ver13. Kiểm tra `verification.json` khi giải thích
+  phép đếm cặp trạng thái và kết quả đồng thời theo nhóm ở III-H.
 
 ### Context tối thiểu trước khi sửa code
 

@@ -1,0 +1,250 @@
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 77 tests from 13 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from AdaptiveSearch
+[ RUN      ] AdaptiveSearch.FindsRadiusOutsideLegacyBank
+[       OK ] AdaptiveSearch.FindsRadiusOutsideLegacyBank (0 ms)
+[ RUN      ] AdaptiveSearch.HandlesSmallLargeAndTooShortDomains
+[       OK ] AdaptiveSearch.HandlesSmallLargeAndTooShortDomains (0 ms)
+[ RUN      ] AdaptiveSearch.DirectTrimDomainDoesNotShrinkAtShallowAngles
+[       OK ] AdaptiveSearch.DirectTrimDomainDoesNotShrinkAtShallowAngles (0 ms)
+[ RUN      ] AdaptiveSearch.DirectTrimSearchRefinesPhysicalFeasibilityBoundary
+[       OK ] AdaptiveSearch.DirectTrimSearchRefinesPhysicalFeasibilityBoundary (2 ms)
+[ RUN      ] AdaptiveSearch.RefinesSafetyBoundaryAndIsDeterministic
+[       OK ] AdaptiveSearch.RefinesSafetyBoundaryAndIsDeterministic (0 ms)
+[----------] 5 tests from AdaptiveSearch (2 ms total)
+
+[----------] 3 tests from PathOptimization
+[ RUN      ] PathOptimization.AllowsOneCornerAboveLegacyFortyFivePercent
+[       OK ] PathOptimization.AllowsOneCornerAboveLegacyFortyFivePercent (0 ms)
+[ RUN      ] PathOptimization.RejectsOverlapAndUsesPivotBesideTransition
+[       OK ] PathOptimization.RejectsOverlapAndUsesPivotBesideTransition (0 ms)
+[ RUN      ] PathOptimization.CoversPivotAndG2SafetyCombinations
+[       OK ] PathOptimization.CoversPivotAndG2SafetyCombinations (0 ms)
+[----------] 3 tests from PathOptimization (0 ms total)
+
+[----------] 1 test from AdaptiveGeometry
+[ RUN      ] AdaptiveGeometry.ExplicitTrimCanExceedLegacyFractionWithoutWheelReversal
+[       OK ] AdaptiveGeometry.ExplicitTrimCanExceedLegacyFractionWithoutWheelReversal (0 ms)
+[----------] 1 test from AdaptiveGeometry (0 ms total)
+
+[----------] 7 tests from Audit16
+[ RUN      ] Audit16.EmptyGraphCannotHaveEdges
+src/adaptive_pivot_g2/test/test_adaptive_optimization.cpp:235: Failure
+Value of: optimize_corner_states({}, {0.5}, {0.05}).valid
+  Actual: true
+Expected: false
+
+[  FAILED  ] Audit16.EmptyGraphCannotHaveEdges (0 ms)
+[ RUN      ] Audit16.ExhaustiveSmallGraphs
+[       OK ] Audit16.ExhaustiveSmallGraphs (8 ms)
+[ RUN      ] Audit16.RejectsUnrepresentableSamplingBudget
+src/adaptive_pivot_g2/src/quintic_transition.cpp:216:35: runtime error: 1.2e+20 is outside the range of representable values of type 'int'
+src/adaptive_pivot_g2/test/test_quintic_transition.cpp:194: Failure
+Value of: result.valid
+  Actual: true
+Expected: false
+
+[  FAILED  ] Audit16.RejectsUnrepresentableSamplingBudget (596 ms)
+[ RUN      ] Audit16.PositiveDistanceCannotHaveZeroDuration
+src/adaptive_pivot_g2/src/time_parameterization.cpp:134:80: runtime error: division by zero
+src/adaptive_pivot_g2/src/time_parameterization.cpp:164:83: runtime error: division by zero
+src/adaptive_pivot_g2/test/test_time_parameterization.cpp:195: Failure
+Value of: parameterize_time(micro, RobotLimits{}, 0.0, 0.0).valid
+  Actual: true
+Expected: false
+
+src/adaptive_pivot_g2/test/test_time_parameterization.cpp:198: Failure
+Expected: (moving.total_time) > (0.0), actual: 0 vs 0
+
+[  FAILED  ] Audit16.PositiveDistanceCannotHaveZeroDuration (0 ms)
+[ RUN      ] Audit16.DegenerateTranslationAndMicroStep
+src/adaptive_pivot_g2/test/test_time_parameterization.cpp:203: Failure
+Expected equality of these values:
+  minimum_translation_time(0.0, 0.1, 0.1, 0.3, 0.4, 0.4)
+    Which is: inf
+  0.0
+    Which is: 0
+
+src/adaptive_pivot_g2/test/test_time_parameterization.cpp:204: Failure
+Expected: (minimum_translation_time(1.0e-11, 0.0, 0.0, 0.3, 0.4, 0.4)) > (0.0), actual: 0 vs 0
+
+[  FAILED  ] Audit16.DegenerateTranslationAndMicroStep (0 ms)
+[ RUN      ] Audit16.PivotRespectsWheelCap
+src/adaptive_pivot_g2/test/test_time_parameterization.cpp:214: Failure
+The difference between estimate_pivot_window_time(0.0, 1.0, limits, 0.0, 0.0) and minimum_rotation_time(1.0, 0.4, limits.max_angular_acceleration) is 0.99999999999999956, which exceeds 1.0e-12, where
+estimate_pivot_window_time(0.0, 1.0, limits, 0.0, 0.0) evaluates to 1.8333333333333335,
+minimum_rotation_time(1.0, 0.4, limits.max_angular_acceleration) evaluates to 2.833333333333333, and
+1.0e-12 evaluates to 9.9999999999999998e-13.
+
+[  FAILED  ] Audit16.PivotRespectsWheelCap (0 ms)
+[ RUN      ] Audit16.InvalidWindowIsRejected
+src/adaptive_pivot_g2/test/test_time_parameterization.cpp:225: Failure
+Value of: parameterize_transition_window(c, 0.3, RobotLimits{}, 0.1, 0.1, 0.02).valid
+  Actual: true
+Expected: false
+
+[  FAILED  ] Audit16.InvalidWindowIsRejected (0 ms)
+[----------] 7 tests from Audit16 (605 ms total)
+
+[----------] 7 tests from CandidateSelection
+[ RUN      ] CandidateSelection.ChoosesSmoothCandidateInsideTimeGate
+[       OK ] CandidateSelection.ChoosesSmoothCandidateInsideTimeGate (0 ms)
+[ RUN      ] CandidateSelection.ZeroSlackSelectsTheFastestCandidate
+[       OK ] CandidateSelection.ZeroSlackSelectsTheFastestCandidate (0 ms)
+[ RUN      ] CandidateSelection.IgnoresInvalidObjectives
+[       OK ] CandidateSelection.IgnoresInvalidObjectives (0 ms)
+[ RUN      ] CandidateSelection.RejectsInvalidWeights
+[       OK ] CandidateSelection.RejectsInvalidWeights (0 ms)
+[ RUN      ] CandidateSelection.StableCostDoesNotDependOnCandidateSet
+[       OK ] CandidateSelection.StableCostDoesNotDependOnCandidateSet (0 ms)
+[ RUN      ] CandidateSelection.StableCostRejectsInvalidEnergyScale
+[       OK ] CandidateSelection.StableCostRejectsInvalidEnergyScale (0 ms)
+[ RUN      ] CandidateSelection.StableCostClampsInscribedInflationCost
+[       OK ] CandidateSelection.StableCostClampsInscribedInflationCost (0 ms)
+[----------] 7 tests from CandidateSelection (0 ms total)
+
+[----------] 4 tests from HierarchicalShapeSearch
+[ RUN      ] HierarchicalShapeSearch.RefinesBothSidesOfInteriorCoarseWinner
+[       OK ] HierarchicalShapeSearch.RefinesBothSidesOfInteriorCoarseWinner (0 ms)
+[ RUN      ] HierarchicalShapeSearch.RefinesOneIntervalAtDomainBoundary
+[       OK ] HierarchicalShapeSearch.RefinesOneIntervalAtDomainBoundary (0 ms)
+[ RUN      ] HierarchicalShapeSearch.RecoveryRunsOnlyWhenCoarseGridHasNoFeasibleShape
+[       OK ] HierarchicalShapeSearch.RecoveryRunsOnlyWhenCoarseGridHasNoFeasibleShape (0 ms)
+[ RUN      ] HierarchicalShapeSearch.IgnoresInvalidEnergyAndBreaksTiesTowardLowerAlpha
+[       OK ] HierarchicalShapeSearch.IgnoresInvalidEnergyAndBreaksTiesTowardLowerAlpha (0 ms)
+[----------] 4 tests from HierarchicalShapeSearch (0 ms total)
+
+[----------] 3 tests from DerivedTrimCandidates
+[ RUN      ] DerivedTrimCandidates.ProvidesPreferredAndHalfBudgetCompatibleValues
+[       OK ] DerivedTrimCandidates.ProvidesPreferredAndHalfBudgetCompatibleValues (0 ms)
+[ RUN      ] DerivedTrimCandidates.CompatibleValuesSatisfyEverySharedSegment
+[       OK ] DerivedTrimCandidates.CompatibleValuesSatisfyEverySharedSegment (0 ms)
+[ RUN      ] DerivedTrimCandidates.DynamicProgrammingUsesCompactPairInsteadOfPivots
+[       OK ] DerivedTrimCandidates.DynamicProgrammingUsesCompactPairInsteadOfPivots (0 ms)
+[----------] 3 tests from DerivedTrimCandidates (0 ms total)
+
+[----------] 10 tests from HybridSelection
+[ RUN      ] HybridSelection.UsesOnlySafeCandidateInEitherDirection
+[       OK ] HybridSelection.UsesOnlySafeCandidateInEitherDirection (0 ms)
+[ RUN      ] HybridSelection.PeakCostDeadbandIsSymmetric
+[       OK ] HybridSelection.PeakCostDeadbandIsSymmetric (0 ms)
+[ RUN      ] HybridSelection.ManeuverEffortComparisonIsSymmetricInsideCostDeadband
+[       OK ] HybridSelection.ManeuverEffortComparisonIsSymmetricInsideCostDeadband (0 ms)
+[ RUN      ] HybridSelection.ResidualCostBreaksAnEffortDeadbandTie
+[       OK ] HybridSelection.ResidualCostBreaksAnEffortDeadbandTie (0 ms)
+[ RUN      ] HybridSelection.PathLengthBreaksAnExactCostAndEffortTie
+[       OK ] HybridSelection.PathLengthBreaksAnExactCostAndEffortTie (0 ms)
+[ RUN      ] HybridSelection.ExactMetricTieIsStable
+[       OK ] HybridSelection.ExactMetricTieIsStable (0 ms)
+[ RUN      ] HybridSelection.RejectsTwoUnsafeCandidates
+[       OK ] HybridSelection.RejectsTwoUnsafeCandidates (0 ms)
+[ RUN      ] HybridSelection.RejectsInvalidParametersAndCandidateMetrics
+[       OK ] HybridSelection.RejectsInvalidParametersAndCandidateMetrics (0 ms)
+[ RUN      ] HybridSelection.UsesRawFallbackWhenBothSmoothedCandidatesAreUnsafe
+[       OK ] HybridSelection.UsesRawFallbackWhenBothSmoothedCandidatesAreUnsafe (0 ms)
+[ RUN      ] HybridSelection.RejectsWhenRawAndSmoothedCandidatesAreUnsafe
+[       OK ] HybridSelection.RejectsWhenRawAndSmoothedCandidatesAreUnsafe (0 ms)
+[----------] 10 tests from HybridSelection (0 ms total)
+
+[----------] 11 tests from LineOfSight
+[ RUN      ] LineOfSight.ChoosesFarthestSafeEndpoint
+[       OK ] LineOfSight.ChoosesFarthestSafeEndpoint (0 ms)
+[ RUN      ] LineOfSight.RejectsUnsafeShortcutAndKeepsSafeIntermediatePoint
+[       OK ] LineOfSight.RejectsUnsafeShortcutAndKeepsSafeIntermediatePoint (0 ms)
+[ RUN      ] LineOfSight.RejectsUnsafeAdjacentEdgeWithoutFallback
+[       OK ] LineOfSight.RejectsUnsafeAdjacentEdgeWithoutFallback (0 ms)
+[ RUN      ] LineOfSight.UnsafeStartRotationTriesANearerCandidate
+[       OK ] LineOfSight.UnsafeStartRotationTriesANearerCandidate (0 ms)
+[ RUN      ] LineOfSight.UnsafeRetainedJunctionTriesANearerCandidate
+[       OK ] LineOfSight.UnsafeRetainedJunctionTriesANearerCandidate (0 ms)
+[ RUN      ] LineOfSight.UnsafeGoalRotationTriesADifferentFinalChord
+[       OK ] LineOfSight.UnsafeGoalRotationTriesADifferentFinalChord (0 ms)
+[ RUN      ] LineOfSight.KeepsInputWhenOnlyAdjacentEdgesAreSafe
+[       OK ] LineOfSight.KeepsInputWhenOnlyAdjacentEdgesAreSafe (0 ms)
+[ RUN      ] LineOfSight.PreservesASafeTwoPointInput
+[       OK ] LineOfSight.PreservesASafeTwoPointInput (0 ms)
+[ RUN      ] LineOfSight.RejectsFewerThanTwoDistinctPoints
+[       OK ] LineOfSight.RejectsFewerThanTwoDistinctPoints (0 ms)
+[ RUN      ] LineOfSight.RemovesConsecutiveDuplicatePoints
+[       OK ] LineOfSight.RemovesConsecutiveDuplicatePoints (0 ms)
+[ RUN      ] LineOfSight.RejectsNonFiniteInput
+[       OK ] LineOfSight.RejectsNonFiniteInput (0 ms)
+[----------] 11 tests from LineOfSight (0 ms total)
+
+[----------] 9 tests from PathConditioning
+[ RUN      ] PathConditioning.CollapsesGridStaircaseInsideBound
+[       OK ] PathConditioning.CollapsesGridStaircaseInsideBound (0 ms)
+[ RUN      ] PathConditioning.PreservesTrueCornerOutsideBound
+[       OK ] PathConditioning.PreservesTrueCornerOutsideBound (0 ms)
+[ RUN      ] PathConditioning.RejectsGeometricallyValidUnsafeShortcut
+[       OK ] PathConditioning.RejectsGeometricallyValidUnsafeShortcut (0 ms)
+[ RUN      ] PathConditioning.SuppressesAlternatingPlannerOscillation
+[       OK ] PathConditioning.SuppressesAlternatingPlannerOscillation (0 ms)
+[ RUN      ] PathConditioning.DoesNotEraseMonotonicObstacleCorner
+[       OK ] PathConditioning.DoesNotEraseMonotonicObstacleCorner (0 ms)
+[ RUN      ] PathConditioning.KeepsOscillationWhenShortcutIsUnsafe
+[       OK ] PathConditioning.KeepsOscillationWhenShortcutIsUnsafe (0 ms)
+[ RUN      ] PathConditioning.PreservesReversalWithCoincidentRangeEndpoints
+[       OK ] PathConditioning.PreservesReversalWithCoincidentRangeEndpoints (0 ms)
+[ RUN      ] PathConditioning.ZeroDeviationLeavesInputUntouched
+[       OK ] PathConditioning.ZeroDeviationLeavesInputUntouched (0 ms)
+[ RUN      ] PathConditioning.RejectsInvalidInputs
+[       OK ] PathConditioning.RejectsInvalidInputs (0 ms)
+[----------] 9 tests from PathConditioning (0 ms total)
+
+[----------] 1 test from RobotLimits
+[ RUN      ] RobotLimits.DefaultsMatchCurrentRollingTreadGeometry
+[       OK ] RobotLimits.DefaultsMatchCurrentRollingTreadGeometry (0 ms)
+[----------] 1 test from RobotLimits (0 ms total)
+
+[----------] 8 tests from QuinticTransition
+[ RUN      ] QuinticTransition.SatisfiesEndpointG2Conditions
+[       OK ] QuinticTransition.SatisfiesEndpointG2Conditions (0 ms)
+[ RUN      ] QuinticTransition.PreservesRightTurnCurvatureSign
+[       OK ] QuinticTransition.PreservesRightTurnCurvatureSign (0 ms)
+[ RUN      ] QuinticTransition.RejectsCornerWindowOverlap
+[       OK ] QuinticTransition.RejectsCornerWindowOverlap (0 ms)
+[ RUN      ] QuinticTransition.RejectsInnerWheelReversalForWideTrack
+[       OK ] QuinticTransition.RejectsInnerWheelReversalForWideTrack (0 ms)
+[ RUN      ] QuinticTransition.AngleAwareControlFractionContractsForSharpTurns
+[       OK ] QuinticTransition.AngleAwareControlFractionContractsForSharpTurns (0 ms)
+[ RUN      ] QuinticTransition.ControlFractionBankIncludesCentreAndBounds
+[       OK ] QuinticTransition.ControlFractionBankIncludesCentreAndBounds (0 ms)
+[ RUN      ] QuinticTransition.JointShapeSearchCanReduceSharpTurnEnergy
+[       OK ] QuinticTransition.JointShapeSearchCanReduceSharpTurnEnergy (0 ms)
+[ RUN      ] QuinticTransition.HalfControlFractionIsFiniteAndPreservesEndpointG2
+[       OK ] QuinticTransition.HalfControlFractionIsFiniteAndPreservesEndpointG2 (1 ms)
+[----------] 8 tests from QuinticTransition (2 ms total)
+
+[----------] 8 tests from TimeParameterization
+[ RUN      ] TimeParameterization.ProducesTriangularProfileOnStraightPath
+[       OK ] TimeParameterization.ProducesTriangularProfileOnStraightPath (0 ms)
+[ RUN      ] TimeParameterization.EnforcesAngularAccelerationOnG2Transition
+[       OK ] TimeParameterization.EnforcesAngularAccelerationOnG2Transition (0 ms)
+[ RUN      ] TimeParameterization.PivotTimeIncludesEquivalentStraightTravel
+[       OK ] TimeParameterization.PivotTimeIncludesEquivalentStraightTravel (0 ms)
+[ RUN      ] TimeParameterization.PivotStraightMotionAlsoRespectsWheelSpeed
+[       OK ] TimeParameterization.PivotStraightMotionAlsoRespectsWheelSpeed (0 ms)
+[ RUN      ] TimeParameterization.RejectsImpossibleBoundarySpeedForShortWindow
+[       OK ] TimeParameterization.RejectsImpossibleBoundarySpeedForShortWindow (0 ms)
+[ RUN      ] TimeParameterization.RejectsInvalidBoundarySpeedCaps
+[       OK ] TimeParameterization.RejectsInvalidBoundarySpeedCaps (0 ms)
+[ RUN      ] TimeParameterization.TransitionWindowAddsContinuousStraightContext
+[       OK ] TimeParameterization.TransitionWindowAddsContinuousStraightContext (0 ms)
+[ RUN      ] TimeParameterization.CommonWindowCanPreferPivotWhenAngularAccelerationIsTight
+[       OK ] TimeParameterization.CommonWindowCanPreferPivotWhenAngularAccelerationIsTight (0 ms)
+[----------] 8 tests from TimeParameterization (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 77 tests from 13 test suites ran. (612 ms total)
+[  PASSED  ] 71 tests.
+[  FAILED  ] 6 tests, listed below:
+[  FAILED  ] Audit16.EmptyGraphCannotHaveEdges
+[  FAILED  ] Audit16.RejectsUnrepresentableSamplingBudget
+[  FAILED  ] Audit16.PositiveDistanceCannotHaveZeroDuration
+[  FAILED  ] Audit16.DegenerateTranslationAndMicroStep
+[  FAILED  ] Audit16.PivotRespectsWheelCap
+[  FAILED  ] Audit16.InvalidWindowIsRejected
+
+ 6 FAILED TESTS

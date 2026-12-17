@@ -138,3 +138,7 @@ cản động, thay đổi tải, đo điện năng hay thử nghiệm phần c�
 phương độ cong, không phải điện năng. Hậu kiểm footprint trên PGM không đồng
 nhất với bằng chứng tiếp xúc vật lý. Các hình 3D/tái dựng Bézier được ghi rõ
 là minh họa khoa học; không được trình bày như ảnh chụp GUI.
+
+## Lưu ý khi dùng lại
+
+Trong ma trận khảo sát, 100/125 giá trị sai số vị trí lưu khác phép đo từ mẫu cuối. Nhãn giữ nguyên. Cờ dừng lịch sử dùng ba vòng đọc có thể trùng mẫu. Xem [hồ sơ VER16](../../Viet_bao/journal/ver16/README.md).

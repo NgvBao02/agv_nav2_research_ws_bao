@@ -51,11 +51,20 @@ dữ liệu tháng 8 trong `pstmo_execution_full_20260803/` và
 `pstmo_execution_theta_star_20260802/`; R02–R05 được chạy tháng 10/2026 và lưu
 cùng hồ sơ tài liệu.
 
+### Thí nghiệm thăm dò VER16
+
+- [Simple](pstmo_simple_ver16_20261217/README.md) có 125 lượt dùng giao thức cũ.
+- [PSTMO với Theta*](pstmo_theta_ver16_20261217/README.md) có 20 lượt bổ sung do đường đầu vào thay đổi.
+- [Thử nghiệm bộ chọn](pstmo_pilot_ver16_20261217/README.md) dùng ba dấu thời gian mới. Xem giới hạn về bản ghi chưa chốt.
+
+Mỗi thư mục lưu trials.tar.gz và sha256.json. [Hướng dẫn tái lập](../Viet_bao/journal/ver16/EXPERIMENT_REPRODUCIBILITY.md)
+có lệnh giải nén và đối chiếu. Không ghép các lượt mới vào 250 lượt của bộ lặp.
+
 ### Kiểm chứng lặp PSTMO–Constrained cho bài journal
 
 [`pstmo_journal_repeatability_20261011/`](pstmo_journal_repeatability_20261011/README.md)
 chạy 5 tuyến × 5 planner × 2 phương án × 5 lần lặp = 250 lượt với cấu hình
-source hiện hành. Mỗi job dùng stack Gazebo/Nav2 sạch; bốn worker dùng dải
+lưu trong manifest và giao thức dừng theo vòng đọc. Mỗi job dùng stack Gazebo/Nav2 sạch; bốn worker dùng dải
 `ROS_DOMAIN_ID` và `GZ_PARTITION` không giao nhau.
 
 Đọc `study_manifest.json` trước, rồi `analysis/aggregate.json`. Phân tích ghép

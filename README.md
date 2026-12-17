@@ -29,7 +29,9 @@ tại.
   tắt; giới hạn gia tốc, bộ làm mượt vận tốc và Collision Monitor vẫn hoạt động.
 - Goal checker là `SimpleGoalChecker` ở chế độ stateful, với dung sai vị trí
   0,06 m và dung sai hướng 0,10 rad. Runner vòng kín còn kiểm tra độc lập trạng
-  thái dừng và sai số đích theo Gazebo ground truth.
+  thái dừng và sai số đích theo Gazebo ground truth. Từ VER16, phép đo dừng
+  yêu cầu ba mẫu mới có dấu thời gian tăng sau tác vụ. Sai số đích lấy trực
+  tiếp từ mẫu cuối. Dữ liệu lịch sử dùng giao thức cũ.
 
 Các dataset cũ trong `results/` ghi lại nhiều cấu hình thử nghiệm khác nhau,
 bao gồm joint \((d,q)\), LOS và padding footprint. Chúng là snapshot lịch sử,
@@ -236,26 +238,23 @@ ros2 launch vacuum_robot_gazebo check_urdf.launch.py
   [hồ sơ dữ liệu](docs/warehouse_cross_aisles_5_routes/README.md).
 - Dàn ý journal đã tái cấu trúc theo RQ, phương pháp, thống kê và threats to
   validity: [`Viet_bao/journal/dan_y/ver2/`](Viet_bao/journal/dan_y/ver2/).
-- Bản viết phần II–III journal PSTMO, Word hai cột theo mẫu IEEE A4 có sẵn,
-  biên tập văn phong và phân tích ghép cặp theo từng đối chứng, kèm hình dữ
-  liệu và kiểm tra bố cục:
-  [`Viet_bao/journal/ver9/`](Viet_bao/journal/ver9/README.md), hiệu đính mô tả
-  thuật toán theo mã nguồn, phạm vi G², an toàn và diễn giải thống kê từ
-  [ver8](Viet_bao/journal/ver8/README.md); giữ mạch lập luận kế thừa từ
-  [ver7](Viet_bao/journal/ver7/README.md). Giữ số liệu đủ năm phương án trên năm tuyến của
-  [ver6](Viet_bao/journal/ver6/README.md), kế thừa thuật
-  ngữ và cách diễn đạt khoa học của [ver5](Viet_bao/journal/ver5/README.md)
-  và [ver4](Viet_bao/journal/ver4/README.md).
-  [Bản ver3 trước biên tập](Viet_bao/journal/ver3/README.md) được giữ nguyên.
-- Bản riêng tên bài, Abstract tiếng Việt, Introduction và Conclusion:
-  [`Viet_bao/journal/ver10/`](Viet_bao/journal/ver10/README.md), không chứa
-  phần II–III; kèm đối chiếu khẳng định, 21 nguồn trích dẫn và kiểm tra Word.
-  Đây là snapshot phần riêng với 21 nguồn, chưa phải bài đầy đủ.
-- Bản journal đầy đủ có Tóm tắt tiếng Việt, Introduction, phần II–III và Conclusion
-  (tác giả đã bỏ Abstract tiếng Anh):
-  [`Viet_bao/journal/ver11/`](Viet_bao/journal/ver11/README.md), ánh xạ đủ
-  74 mục corpus sau đối chiếu nhận diện, danh mục chung 80 mục; giữ 23 bảng,
-  18 hình và chín công thức của ver9, kèm hồ sơ nguồn–vị trí trích dẫn.
+- [Journal ver16](Viet_bao/journal/ver16/README.md) có bản thảo Word và PDF,
+  kiểm toán PSTMO, kiểm tra lại 375 lượt lịch sử, phát lại lựa chọn chuỗi và
+  ba bộ mô phỏng bổ sung. Xem [quy trình tái lập](Viet_bao/journal/ver16/EXPERIMENT_REPRODUCIBILITY.md).
+- [Journal ver15](Viet_bao/journal/ver15/README.md) vẽ lại đủ 18 hình theo
+  thứ tự ver12 bằng Shape trong [Word](Viet_bao/journal/ver15/PSTMO_JOURNAL_VER15_FULL_MANUSCRIPT.docx).
+  [PDF 21 trang](Viet_bao/journal/ver15/PSTMO_JOURNAL_VER15_FULL_MANUSCRIPT.pdf)
+  thể hiện hướng robot, tiếp tuyến và chiều di chuyển trên năm tuyến kho.
+- [Journal ver14](Viet_bao/journal/ver14/README.md) có năm hình bằng Shape
+  chỉnh sửa được trong [Word](Viet_bao/journal/ver14/PSTMO_JOURNAL_VER14_FULL_MANUSCRIPT.docx).
+  [PDF 17 trang](Viet_bao/journal/ver14/PSTMO_JOURNAL_VER14_FULL_MANUSCRIPT.pdf)
+  giữ 23 bảng, chín công thức đánh số và 54 tài liệu tham khảo của ver13.
+- [Journal ver13](Viet_bao/journal/ver13/README.md) về phối hợp chuyển hướng
+  trên cạnh chung, kèm [Word](Viet_bao/journal/ver13/PSTMO_JOURNAL_VER13_FULL_MANUSCRIPT.docx)
+  và [PDF](Viet_bao/journal/ver13/PSTMO_JOURNAL_VER13_FULL_MANUSCRIPT.pdf).
+  Hai hình mới giải thích quyết định tại hai góc kề nhau và đối chiếu thời gian,
+  RMSE, khoảng hở trên 25 nhóm. Dùng lại dữ liệu của ver12 và giữ thứ tự 54 nguồn.
+- Các bản journal ver3–ver11 nằm trong lịch sử Git ở commit `22c50d9`.
 - Bản journal hiệu đính khoa học từ Word ver11 thực tế:
   [`Viet_bao/journal/ver12/`](Viet_bao/journal/ver12/README.md), 21 trang,
   54 tài liệu tham khảo được chọn theo vai trò; viết lại Introduction,

@@ -143,3 +143,7 @@ sed -n 'START,ENDp' path/to/text-file
 
 Không dùng `cat` với trace JSON/log lớn và không render PDF/DOCX nếu task không
 liên quan tới bố cục tài liệu.
+
+## Tái lập journal VER16
+
+Sau khi build mã hiện tại, lệnh chạy mới dùng three_new_ground_truth_stamps_v2. Để đối chiếu với dữ liệu v1, dùng bản lưu hoặc build ef21273 tách biệt. Không tiếp tục một bộ v1 bằng runner v2. Xem [hồ sơ VER16](../../Viet_bao/journal/ver16/README.md).
