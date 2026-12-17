@@ -32,7 +32,7 @@ using Costmap = nav2_costmap_2d::Costmap2D;
 using CollisionChecker =
   nav2_costmap_2d::FootprintCollisionChecker<std::shared_ptr<Costmap>>;
 
-/// Check the complete, unpadded footprint at one pose.
+/// Check the supplied footprint (including any upstream padding) at one pose.
 bool pose_is_safe(
   const adaptive_pivot_g2::Vec2 & point,
   double heading,

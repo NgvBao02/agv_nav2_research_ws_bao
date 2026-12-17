@@ -108,7 +108,10 @@ std::vector<PathSample> sample_curve(
     maximum_chord = std::max(
       maximum_chord, distance(samples[index - 1].position, samples[index].position));
   }
-  if (maximum_chord > requested_spacing * 1.001 && segment_count < (1 << 18)) {
+  if (maximum_chord > requested_spacing * 1.001) {
+    if (segment_count > (1 << 17)) {
+      return {};
+    }
     return sample_curve(control_points, requested_spacing, segment_count * 2);
   }
   return samples;
@@ -212,11 +215,15 @@ TransitionCandidate generate_quintic_transition_impl(
     exit - outgoing * tangent_offset,
     exit}};
 
-  const int initial_segments = std::max(
-    16, static_cast<int>(std::ceil(2.0 * trim_distance / options.sample_spacing)));
+  const double requested = std::ceil(2.0 * trim_distance / options.sample_spacing);
+  if (!std::isfinite(requested) || requested > (1 << 18)) {
+    candidate.rejection_reason = "transition exceeds sampling budget";
+    return candidate;
+  }
+  const int initial_segments = std::max(16, static_cast<int>(requested));
   candidate.samples = sample_curve(control_points, options.sample_spacing, initial_segments);
   if (candidate.samples.size() < 2) {
-    candidate.rejection_reason = "Bezier derivative became singular";
+    candidate.rejection_reason = "singular Bezier derivative or sampling budget exhausted";
     return candidate;
   }
 

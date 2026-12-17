@@ -184,5 +184,15 @@ TEST(QuinticTransition, HalfControlFractionIsFiniteAndPreservesEndpointG2)
   EXPECT_EQ(outside.rejection_reason, "transition options are outside their valid range");
 }
 
+TEST(Audit16, RejectsUnrepresentableSamplingBudget)
+{
+  const CornerInput corner{{0.0, 0.0}, {1.0, 0.0}, {0.0, 1.0}, 2.0, 2.0};
+  TransitionOptions options;
+  options.sample_spacing = 1.0e-20;
+  const auto result = generate_quintic_transition_for_shape(
+    corner, RobotLimits{}, options, 0.6, 0.30);
+  EXPECT_FALSE(result.valid);
+}
+
 }  // namespace
 }  // namespace adaptive_pivot_g2

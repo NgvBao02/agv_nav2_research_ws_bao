@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include <cmath>
+#include <limits>
 #include <memory>
 #include <vector>
 
@@ -126,6 +127,21 @@ TEST(FootprintSafety, RejectsPoseAndSweepOutsideTheCostmap)
   EXPECT_FALSE(line_is_safe(
       {0.0, 0.0}, {1.90, 0.0}, costmap, checker, footprint,
       kMaximumCenterCost));
+}
+
+TEST(FootprintSafety, RejectsInvalidSweepAndFootprintInputs)
+{
+  auto grid = empty_costmap();
+  CollisionChecker checker(grid);
+  auto footprint = rectangular_footprint();
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  EXPECT_FALSE(pivot_is_safe({0, 0}, 0, nan, grid, checker, footprint, 252U));
+  EXPECT_FALSE(line_is_safe({0, 0}, {nan, 0}, grid, checker, footprint, 252U));
+  EXPECT_FALSE(pose_is_safe({1.0e25, 0}, 0, grid, checker, footprint, 252U));
+  footprint[0].x = 1.0e25;
+  EXPECT_FALSE(pose_is_safe({0, 0}, 0, grid, checker, footprint, 252U));
+  footprint[0].x = nan;
+  EXPECT_FALSE(pose_is_safe({0, 0}, 0, grid, checker, footprint, 252U));
 }
 
 }  // namespace

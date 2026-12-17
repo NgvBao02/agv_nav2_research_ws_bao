@@ -58,10 +58,7 @@ void enforce_linear_acceleration_limits(
 double segment_time(double length, double start_speed, double end_speed)
 {
   const double speed_sum = start_speed + end_speed;
-  if (length <= kEpsilon) {
-    return 0.0;
-  }
-  if (speed_sum <= kEpsilon) {
+  if (speed_sum <= 0.0) {
     return std::numeric_limits<double>::infinity();
   }
   return 2.0 * length / speed_sum;
@@ -125,7 +122,7 @@ TimedProfile parameterize_time(
     for (std::size_t index = 1; index < path.size(); ++index) {
       const double dt = segment_time(
         segment_lengths[index - 1], speed[index - 1], speed[index]);
-      if (!std::isfinite(dt)) {
+      if (!finite_positive(dt)) {
         profile.rejection_reason = "zero-speed interval has non-zero length";
         return profile;
       }
@@ -154,7 +151,7 @@ TimedProfile parameterize_time(
     if (index > 0) {
       const double dt = segment_time(
         segment_lengths[index - 1], speed[index - 1], speed[index]);
-      if (!std::isfinite(dt)) {
+      if (!finite_positive(dt)) {
         profile.rejection_reason = "time profile contains an infeasible interval";
         return profile;
       }
@@ -189,7 +186,7 @@ TimedProfile parameterize_transition_window(
 {
   TimedProfile profile;
   if (!candidate.valid || candidate.samples.size() < 2U ||
-    !std::isfinite(window_trim) ||
+    !finite_positive(candidate.trim_distance) || !finite_positive(window_trim) ||
     window_trim + kEpsilon < candidate.trim_distance ||
     !finite_positive(sample_spacing) ||
     !finite_positive(limits.max_linear_speed) ||
@@ -208,8 +205,12 @@ TimedProfile parameterize_transition_window(
   const double straight_speed_limit =
     std::min(limits.max_linear_speed, limits.max_wheel_speed);
   std::vector<PathSample> window;
-  const int straight_segments = std::max(
-    1, static_cast<int>(std::ceil(extension / sample_spacing)));
+  const double requested = std::ceil(extension / sample_spacing);
+  if (!std::isfinite(requested) || requested > (1 << 18)) {
+    profile.rejection_reason = "transition window exceeds sampling budget";
+    return profile;
+  }
+  const int straight_segments = std::max(1, static_cast<int>(requested));
   window.reserve(
     candidate.samples.size() + 2U * static_cast<std::size_t>(straight_segments));
 
@@ -252,8 +253,8 @@ double minimum_translation_time(
   {
     return std::numeric_limits<double>::infinity();
   }
-  if (length <= kEpsilon) {
-    return (start_speed <= kEpsilon && end_speed <= kEpsilon) ?
+  if (length == 0.0) {
+    return start_speed == end_speed ?
            0.0 : std::numeric_limits<double>::infinity();
   }
 
@@ -325,6 +326,12 @@ double estimate_pivot_window_time(
   double entry_speed,
   double exit_speed)
 {
+  if (!finite_positive(limits.wheel_separation) ||
+    !finite_positive(limits.max_wheel_speed) || !finite_positive(limits.max_linear_speed) ||
+    !finite_positive(limits.max_angular_speed))
+  {
+    return std::numeric_limits<double>::infinity();
+  }
   const double maximum_translation_speed =
     std::min(limits.max_linear_speed, limits.max_wheel_speed);
   const double approach_time = minimum_translation_time(
@@ -334,7 +341,9 @@ double estimate_pivot_window_time(
     trim_distance, 0.0, exit_speed, maximum_translation_speed,
     limits.max_linear_acceleration, limits.max_linear_deceleration);
   const double rotation_time = minimum_rotation_time(
-    turn_angle, limits.max_angular_speed, limits.max_angular_acceleration);
+    turn_angle, std::min(
+      limits.max_angular_speed, 2.0 * limits.max_wheel_speed / limits.wheel_separation),
+    limits.max_angular_acceleration);
   return approach_time + rotation_time + departure_time;
 }
 

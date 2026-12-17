@@ -29,6 +29,14 @@ namespace
 
 constexpr double kEpsilon = 1.0e-10;
 
+// Bound the floating coordinates before worldToMap narrows them to cell indices.
+bool in_grid(const Costmap & grid, double x, double y)
+{
+  const double u = (x - grid.getOriginX()) / grid.getResolution();
+  const double v = (y - grid.getOriginY()) / grid.getResolution();
+  return u >= 0.0 && v >= 0.0 && u < grid.getSizeInCellsX() && v < grid.getSizeInCellsY();
+}
+
 bool filled_footprint_has_hard_collision(
   const adaptive_pivot_g2::Vec2 & point,
   double heading,
@@ -44,6 +52,9 @@ bool filled_footprint_has_hard_collision(
       cosine * footprint_point.x - sine * footprint_point.y;
     const double world_y = point.y +
       sine * footprint_point.x + cosine * footprint_point.y;
+    if (!in_grid(*costmap, world_x, world_y)) {
+      return true;
+    }
     unsigned int map_x = 0U;
     unsigned int map_y = 0U;
     if (!costmap->worldToMap(world_x, world_y, map_x, map_y)) {
@@ -81,7 +92,9 @@ bool pose_is_safe(
   }
   unsigned int map_x = 0U;
   unsigned int map_y = 0U;
-  if (!costmap->worldToMap(point.x, point.y, map_x, map_y)) {
+  if (!in_grid(*costmap, point.x, point.y) ||
+    !costmap->worldToMap(point.x, point.y, map_x, map_y))
+  {
     return false;
   }
   const unsigned char center_cost = costmap->getCost(map_x, map_y);
@@ -123,7 +136,11 @@ bool line_is_safe(
   }
   const double heading = std::atan2(delta.y, delta.x);
   const double spacing = std::max(0.005, 0.5 * costmap->getResolution());
-  const int segments = std::max(1, static_cast<int>(std::ceil(length / spacing)));
+  const double requested = std::ceil(length / spacing);
+  if (!std::isfinite(requested) || requested > (1 << 18)) {
+    return false;
+  }
+  const int segments = std::max(1, static_cast<int>(requested));
   for (int index = 0; index <= segments; ++index) {
     const double fraction = static_cast<double>(index) / static_cast<double>(segments);
     if (!pose_is_safe(
@@ -154,8 +171,11 @@ bool pivot_is_safe(
   }
   const double linear_sweep_spacing = std::max(0.005, 0.5 * costmap->getResolution());
   const double angular_spacing = linear_sweep_spacing / std::max(0.01, footprint_radius);
-  const int steps = std::max(
-    1, static_cast<int>(std::ceil(std::abs(turn_angle) / angular_spacing)));
+  const double requested = std::ceil(std::abs(turn_angle) / angular_spacing);
+  if (!std::isfinite(requested) || requested > (1 << 18)) {
+    return false;
+  }
+  const int steps = std::max(1, static_cast<int>(requested));
   for (int index = 0; index <= steps; ++index) {
     const double fraction = static_cast<double>(index) / static_cast<double>(steps);
     if (!pose_is_safe(

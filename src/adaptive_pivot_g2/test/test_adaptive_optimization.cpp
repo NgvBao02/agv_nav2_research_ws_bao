@@ -229,5 +229,63 @@ TEST(AdaptiveGeometry, ExplicitTrimCanExceedLegacyFractionWithoutWheelReversal)
   }
 }
 
+TEST(Audit16, EmptyGraphCannotHaveEdges)
+{
+  EXPECT_TRUE(optimize_corner_states({}, {}, {}).valid);
+  EXPECT_FALSE(optimize_corner_states({}, {0.5}, {0.05}).valid);
+}
+
+TEST(Audit16, ExhaustiveSmallGraphs)
+{
+  // Enumerate all 3^N combinations independently of the recurrence.
+  for (unsigned int seed = 0; seed < 512; ++seed) {
+    const size_t n = 1 + seed % 6;
+    std::vector<std::vector<CornerState>> layers(n);
+    std::vector<double> lengths;
+    size_t count = 1;
+    for (size_t i = 0; i < n; ++i) {
+      layers[i] = {
+        {false, 0.7, 0.01 * ((seed + 5 * i) % 20), 0},
+        {false, 0.3, 0.01 * ((3 * seed + i) % 40), 1},
+        {true, 0.0, 0.01 * ((7 * seed + 13 * i) % 100), 2}};
+      count *= 3;
+      if (i > 0) {
+        lengths.push_back(0.01 + 0.1 * ((seed * 3 + i * 7) % 17));
+      }
+    }
+    double minimum = std::numeric_limits<double>::infinity();
+    size_t fewest = n + 1;
+    for (size_t code = 0; code < count; ++code) {
+      size_t m = code;
+      size_t pivots = 0;
+      double cost = 0.0;
+      double last = 0.0;
+      for (size_t i = 0; i < n; ++i) {
+        const auto & s = layers[i][m % 3];
+        m /= 3;
+        if (i && last + s.trim_distance + 0.05 > lengths[i - 1] + 1e-12) {
+          cost = std::numeric_limits<double>::infinity();
+          break;
+        }
+        cost += s.local_cost;
+        pivots += s.pivot;
+        last = s.trim_distance;
+      }
+      if (cost < minimum - 1e-12 ||
+        (std::abs(cost - minimum) <= 1e-12 && pivots < fewest))
+      {
+        fewest = pivots;
+        minimum = cost;
+      }
+    }
+    const auto dp = optimize_corner_states(layers, lengths, std::vector<double>(n - 1, 0.05));
+    ASSERT_EQ(dp.valid, std::isfinite(minimum));
+    if (dp.valid) {
+      EXPECT_NEAR(dp.total_cost, minimum, 1e-12);
+      EXPECT_EQ(dp.pivot_count, fewest);
+    }
+  }
+}
+
 }  // namespace
 }  // namespace adaptive_pivot_g2

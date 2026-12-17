@@ -628,6 +628,11 @@ class ExecutionTrial(Node):
         ).nanoseconds * 1.0e-9
         physically_settled = False
         stable_samples = 0
+        last_stamp = (
+            Time.from_msg(self.latest_ground_truth.header.stamp).nanoseconds
+            if self.latest_ground_truth is not None else -1
+        )
+        last_stamp = max(last_stamp, round(self.action_completion_stamp * 1e9))
         settle_deadline = (
             time.monotonic() + self.post_action_settle_timeout
         )
@@ -636,6 +641,12 @@ class ExecutionTrial(Node):
             if self.latest_ground_truth is None:
                 stable_samples = 0
                 continue
+            # A command, odometry or localization callback can wake spin_once.
+            # Only count new ground-truth observations after action completion.
+            stamp = Time.from_msg(self.latest_ground_truth.header.stamp).nanoseconds
+            if stamp <= last_stamp:
+                continue
+            last_stamp = stamp
             twist = self.latest_ground_truth.twist.twist
             if (
                 abs(twist.linear.x) <= 0.01
@@ -917,6 +928,7 @@ class ExecutionTrial(Node):
                 and response.result.error_code == 0
             ),
             'physically_settled': physically_settled,
+            'settling_protocol': 'three_new_ground_truth_stamps_v2',
             'ground_truth_goal_reached': ground_truth_goal_reached,
             'ground_truth_position_tolerance_m': (
                 self.ground_truth_position_tolerance
@@ -1023,7 +1035,6 @@ class ExecutionTrial(Node):
                 ).items()
             },
             'traveled_distance_m': traveled_distance,
-            'final_position_error_m': final_position_error,
             'final_yaw_error_rad': final_yaw_error,
             'collision_monitor_interventions': self.collision_interventions,
             **{
@@ -1044,7 +1055,14 @@ class ExecutionTrial(Node):
                 f'executed_{key}': value
                 for key, value in calculate_path_metrics(executed_points).items()
             },
-            **calculate_tracking_metrics(executed_points, selected_points),
+            **{
+                key: value for key, value in calculate_tracking_metrics(
+                    executed_points, selected_points
+                ).items() if key != 'final_position_error_m'
+            },
+            # The tracking polyline discards sub-0.1 mm displacements.
+            # Use the same final observation as the acceptance test.
+            'final_position_error_m': final_position_error,
             **calculate_curve_exit_metrics(
                 selected_points, self.ground_truth_state_samples
             ),

@@ -56,6 +56,12 @@ using footprint_safety::pose_is_safe;
 
 constexpr double kEpsilon = 1.0e-10;
 
+double pivot_speed_limit(const adaptive_pivot_g2::RobotLimits & limits)
+{
+  return std::min(
+    limits.max_angular_speed, 2.0 * limits.max_wheel_speed / limits.wheel_separation);
+}
+
 double maximum_straight_speed(const adaptive_pivot_g2::RobotLimits & limits)
 {
   return std::min(limits.max_linear_speed, limits.max_wheel_speed);
@@ -130,6 +136,19 @@ geometry_msgs::msg::PoseStamped make_pose(
   return pose;
 }
 
+// Return zero on an invalid sweep instead of narrowing an unbounded double.
+int sweep_steps(double translation, double yaw, double spacing, double angular_spacing)
+{
+  const double linear = std::ceil(translation / spacing);
+  const double angular = std::ceil(std::abs(yaw) / angular_spacing);
+  if (!std::isfinite(linear) || !std::isfinite(angular) ||
+    std::max(linear, angular) > (1 << 18))
+  {
+    return 0;
+  }
+  return static_cast<int>(std::max({1.0, linear, angular}));
+}
+
 bool transition_is_safe(
   const TransitionCandidate & candidate,
   const std::shared_ptr<Costmap> & costmap,
@@ -164,10 +183,10 @@ bool transition_is_safe(
     const double heading_change = std::atan2(
       std::sin(current.heading - previous.heading),
       std::cos(current.heading - previous.heading));
-    const int steps = std::max({
-          1,
-          static_cast<int>(std::ceil(translation / linear_spacing)),
-          static_cast<int>(std::ceil(std::abs(heading_change) / angular_spacing))});
+    const int steps = sweep_steps(translation, heading_change, linear_spacing, angular_spacing);
+    if (steps == 0) {
+      return false;
+    }
     for (int step = 1; step <= steps; ++step) {
       const double fraction = static_cast<double>(step) / static_cast<double>(steps);
       proximity_cost = 0.0;
@@ -218,6 +237,9 @@ std::vector<Vec2> remove_duplicate_points(const nav_msgs::msg::Path & path)
   points.reserve(path.poses.size());
   for (const auto & pose : path.poses) {
     const Vec2 point = position_of(pose);
+    if (!adaptive_pivot_g2::finite(point)) {
+      throw nav2_core::InvalidPath("PSTMO input contains a non-finite position");
+    }
     if (points.empty() || adaptive_pivot_g2::distance(points.back(), point) > 1.0e-6) {
       points.push_back(point);
     }
@@ -351,7 +373,11 @@ void append_line(
     return;
   }
   const double heading = std::atan2(delta.y, delta.x);
-  const int segments = std::max(1, static_cast<int>(std::ceil(length / spacing)));
+  const double requested = std::ceil(length / spacing);
+  if (!std::isfinite(requested) || requested > (1 << 18)) {
+    throw nav2_core::FailedToSmoothPath("PSTMO line exceeds output sampling budget");
+  }
+  const int segments = std::max(1, static_cast<int>(requested));
   output.back().pose.orientation.z = std::sin(0.5 * heading);
   output.back().pose.orientation.w = std::cos(0.5 * heading);
   for (int index = 1; index <= segments; ++index) {
@@ -414,11 +440,10 @@ bool stitched_path_is_safe(
     if (translation <= 1.0e-8 && std::abs(yaw_change) < minimum_pivot_angle) {
       return reject("non_intentional_duplicate_" + std::to_string(index));
     }
-    const int steps = std::max({
-          1,
-          static_cast<int>(std::ceil(translation / spacing)),
-          static_cast<int>(std::ceil(
-          std::abs(yaw_change) / (spacing / footprint_radius)))});
+    const int steps = sweep_steps(translation, yaw_change, spacing, spacing / footprint_radius);
+    if (steps == 0) {
+      return reject("invalid_sweep_count_" + std::to_string(index));
+    }
     for (int step = 1; step <= steps; ++step) {
       const double fraction = static_cast<double>(step) / static_cast<double>(steps);
       if (!pose_is_safe(
@@ -1055,7 +1080,7 @@ bool AdaptivePivotG2Smoother::stitched_timing_is_valid(
     } else {
       const double rotation_time =
         adaptive_pivot_g2::minimum_rotation_time(
-        decision.turn_angle, limits_.max_angular_speed,
+        decision.turn_angle, pivot_speed_limit(limits_),
         limits_.max_angular_acceleration);
       if (!std::isfinite(rotation_time)) {
         return reject("pivot_rotation_" + std::to_string(index));
@@ -1109,7 +1134,7 @@ bool AdaptivePivotG2Smoother::stitched_timing_is_valid(
         std::cos(current_yaw - previous_yaw));
       const double rotation_time =
         adaptive_pivot_g2::minimum_rotation_time(
-        yaw_change, limits_.max_angular_speed,
+        yaw_change, pivot_speed_limit(limits_),
         limits_.max_angular_acceleration);
       if (std::abs(yaw_change) <= kEpsilon ||
         !std::isfinite(rotation_time))
@@ -1203,6 +1228,14 @@ bool AdaptivePivotG2Smoother::smooth_pipeline(
 {
   if (path.poses.size() < 2) {
     throw nav2_core::InvalidPath("PSTMO needs at least two path poses");
+  }
+  const auto & goal = path.poses.back().pose.orientation;
+  const double q_norm = std::hypot(goal.z, goal.w);
+  if (!std::isfinite(q_norm) || std::abs(q_norm - 1.0) > 1.0e-5 ||
+    !std::isfinite(goal.x) || !std::isfinite(goal.y) ||
+    std::abs(goal.x) > 1.0e-5 || std::abs(goal.y) > 1.0e-5)
+  {
+    throw nav2_core::InvalidPath("PSTMO requires a planar unit goal quaternion");
   }
   if (!costmap_subscriber_) {
     throw nav2_core::FailedToSmoothPath("PSTMO has no costmap subscriber");
@@ -1477,7 +1510,7 @@ bool AdaptivePivotG2Smoother::smooth_pipeline(
       common_trim, turn_angle, limits_,
       common_entry_speed, common_exit_speed) :
       adaptive_pivot_g2::minimum_rotation_time(
-      turn_angle, limits_.max_angular_speed, limits_.max_angular_acceleration);
+      turn_angle, pivot_speed_limit(limits_), limits_.max_angular_acceleration);
 
     const bool transition_branch_open = std::isfinite(fastest_time) &&
       (!decision.pivot_safe ||

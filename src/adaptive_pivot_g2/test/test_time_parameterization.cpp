@@ -188,5 +188,42 @@ TEST(TimeParameterization, CommonWindowCanPreferPivotWhenAngularAccelerationIsTi
   EXPECT_GT(transition.total_time, pivot);
 }
 
+TEST(Audit16, PositiveDistanceCannotHaveZeroDuration)
+{
+  const std::vector<PathSample> micro{
+    {{0.0, 0.0}, 0.0, 0.0, 0.2}, {{1.0e-11, 0.0}, 0.0, 0.0, 0.2}};
+  EXPECT_FALSE(parameterize_time(micro, RobotLimits{}, 0.0, 0.0).valid);
+  const auto moving = parameterize_time(micro, RobotLimits{}, 0.2, 0.2);
+  ASSERT_TRUE(moving.valid);
+  EXPECT_GT(moving.total_time, 0.0);
+}
+
+TEST(Audit16, DegenerateTranslationAndMicroStep)
+{
+  EXPECT_DOUBLE_EQ(minimum_translation_time(0.0, 0.1, 0.1, 0.3, 0.4, 0.4), 0.0);
+  EXPECT_GT(minimum_translation_time(1.0e-11, 0.0, 0.0, 0.3, 0.4, 0.4), 0.0);
+  EXPECT_TRUE(std::isinf(minimum_translation_time(0.0, 0.1, 0.2, 0.3, 0.4, 0.4)));
+}
+
+TEST(Audit16, PivotRespectsWheelCap)
+{
+  RobotLimits limits;
+  limits.wheel_separation = 0.5;
+  limits.max_wheel_speed = 0.1;
+  limits.max_angular_speed = 1.0;
+  EXPECT_NEAR(
+    estimate_pivot_window_time(0.0, 1.0, limits, 0.0, 0.0),
+    minimum_rotation_time(1.0, 0.4, limits.max_angular_acceleration), 1.0e-12);
+}
+
+TEST(Audit16, InvalidWindowIsRejected)
+{
+  TransitionCandidate c;
+  c.valid = true;
+  c.trim_distance = std::numeric_limits<double>::quiet_NaN();
+  c.samples = {{{0.0, 0.0}, 0.0, 0.0, 0.2}, {{1.0, 0.0}, 0.0, 0.0, 0.2}};
+  EXPECT_FALSE(parameterize_transition_window(c, 0.3, RobotLimits{}, 0.1, 0.1, 0.02).valid);
+}
+
 }  // namespace
 }  // namespace adaptive_pivot_g2

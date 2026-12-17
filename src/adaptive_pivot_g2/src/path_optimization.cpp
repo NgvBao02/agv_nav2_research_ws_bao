@@ -54,6 +54,9 @@ PathOptimizationResult optimize_corner_states(
 {
   PathOptimizationResult result;
   if (corner_states.empty()) {
+    if (!shared_segment_lengths.empty() || !segment_margins.empty()) {
+      return result;
+    }
     result.valid = true;
     result.total_cost = 0.0;
     return result;
