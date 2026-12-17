@@ -1,0 +1,10 @@
+{
+  "design": "Post hoc exploratory analysis specified before extracting these outcomes. Left sample holds to next ground truth time. Compare equal-weight block means of both-success pairs only. No imputation beyond last trace.",
+  "scenarios": ["cross_aisle_transfer","wide_diagonal_transfer","south_u_transfer","reverse_diagonal_transfer","cross_to_picking_turn"],
+  "threshold_columns": ["near_stop_mps","low_cut_mps","high_cut_mps","turn_radps","min_rotation_episode_s","drop_mps","pivot_radius_m"],
+  "primary": [0.01,0.10,0.25,0.10,0.3,0.10,0.15],
+  "sensitivity": [[0.005,0.08,0.23,0.08,0.2,0.08,0.10],[0.02,0.12,0.27,0.12,0.5,0.12,0.20]],
+  "events": "Absolute v. Stop <= near_stop, slow above stop and below low_cut, fast >= high_cut, middle remainder. Turning >= turn threshold absolute omega. Rotation continuous near-stop and turning, duration >= min, match closest trace during event to marker within radius. Speed drop from running peak, re-arm after rise by same threshold from trough. TV omega unfiltered. One threshold at a time and joint scenarios.",
+  "simple": "Supplementary batch ef21273, 5 x 5 x 5, 4 workers. Never pooled with repeatability batch. Check exact raw hashes and configuration before any contrast. No replacement of failed trials.",
+  "policies": "DP as compiled. Greedy takes least local cost compatible with prefix, no backtracking. Independent local minima for conflict counts. Equal constrains each internal trim to half of available edge. Same final check per replay. No-pivot removes only pivot. Sensitivity on fixed graph, one parameter at a time."
+}
