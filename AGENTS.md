@@ -26,6 +26,8 @@ Không quét hoặc đọc toàn bộ repo trước mỗi task. Bắt đầu b�
   YAML được yêu cầu.
 - Sửa RViz: ưu tiên `src/adaptive_pivot_g2_rviz/` và
   `src/vacuum_robot_gazebo/rviz/`.
+- Khi VS Code báo thiếu header C++, kiểm tra `build/compile_commands.json`
+  theo [hướng dẫn IntelliSense](docs/agent/COMMANDS.md#vs-code) trước khi sửa include.
 - Sửa robot/mô phỏng: ưu tiên `src/vacuum_robot_gazebo/`.
 - Sửa báo cáo: đọc README trong đúng thư mục báo cáo và script tạo báo cáo
   tương ứng; không mặc định đọc mọi PDF/DOCX.

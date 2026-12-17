@@ -94,6 +94,11 @@ workspace bằng `colcon --symlink-install`:
 source install/setup.bash
 ```
 
+Khi dùng VS Code, mở thư mục gốc workspace để tiện ích C/C++ đọc
+`build/compile_commands.json` do script trên tạo. Tệp này cung cấp đường dẫn
+header Qt, ROS 2 và từng package cho IntelliSense. Nếu cần tạo lại, xem
+[lệnh build cho VS Code](docs/agent/COMMANDS.md#vs-code).
+
 Mỗi terminal mới cần source ROS và overlay của workspace:
 
 ```bash

@@ -32,6 +32,23 @@ Quan hệ package thường gặp:
 - Tích hợp đầy đủ: thêm `adaptive_pivot_g2_benchmark`,
   `adaptive_pivot_g2_rviz`, `vacuum_robot_gazebo`.
 
+## VS Code
+
+Mở thư mục gốc workspace. Tiện ích C/C++ dùng cơ sở dữ liệu biên dịch
+`build/compile_commands.json` mà colcon tổng hợp từ các gói CMake.
+Sau khi xóa build hoặc di chuyển workspace, chạy bootstrap hoặc tạo lại
+dữ liệu cho ba gói C++ khi đã cài đủ thư viện:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install --packages-select \
+  adaptive_pivot_g2 adaptive_pivot_g2_nav2 adaptive_pivot_g2_rviz \
+  --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+```
+
+Nếu VS Code vẫn hiển thị chẩn đoán cũ, chạy **Developer: Reload Window**
+trong Command Palette. CMake Tools dùng riêng `build/vscode-core` cho gói lõi.
+
 ## Mô phỏng
 
 Phiên có thể đổi môi trường trong RViz2:

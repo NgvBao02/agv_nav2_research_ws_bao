@@ -34,7 +34,7 @@ else
   echo "Canh bao: khong co rosdep; bo qua buoc cai dependency." >&2
 fi
 
-colcon build --symlink-install
+colcon build --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
 echo
 echo "Build hoan tat. Trong terminal nay, chay:"
