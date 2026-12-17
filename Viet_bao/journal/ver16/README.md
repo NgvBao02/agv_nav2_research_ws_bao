@@ -2,7 +2,7 @@
 
 [Word chỉnh sửa được](PSTMO_JOURNAL_VER16_FULL_MANUSCRIPT.docx) · [PDF](PSTMO_JOURNAL_VER16_FULL_MANUSCRIPT.pdf) · [Nhận xét phản biện](FINAL_SCIENTIFIC_REVIEW.md)
 
-Bản thảo kế thừa 18 hình Word của VER15, nguồn gốc từ VER12. Hình 18 cập nhật theo mẫu vị trí cuối. Đọc [thay đổi theo từng mục](VER15_VS_VER16.md) trước khi so các con số với phiên bản cũ.
+Bản thảo giữ nguyên tên bài tiếng Việt và tiếng Anh của [VER12](../ver12/README.md), đồng thời kế thừa 18 hình Word của VER15, nguồn gốc từ VER12. Hình 18 cập nhật theo mẫu vị trí cuối. Đọc [thay đổi theo từng mục](VER15_VS_VER16.md) trước khi so các con số với phiên bản cũ.
 
 | Cần kiểm tra | Hồ sơ |
 |---|---|

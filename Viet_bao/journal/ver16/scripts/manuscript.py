@@ -16,6 +16,10 @@ E=O/'evidence'
 sys.path.insert(0,str(O.parents[2]/'tools'))
 import build_journal_full_v15 as charts
 D=Document(next((O.parent/'ver15').glob('PSTMO*.docx')))
+# Preserve the original bilingual title and explicit Vietnamese line break.
+original=Document(O.parent/'ver12'/'PSTMO_JOURNAL_VER12_FULL_MANUSCRIPT.docx')
+for target,source in zip(D.paragraphs[:2],original.paragraphs[:2]):
+    target._p.getparent().replace(target._p,deepcopy(source._p))
 p=D.paragraphs
 rows=list(csv.DictReader((E/'archive.csv').open()))
 assert len(rows)==375 and len(D.tables)==23
@@ -198,7 +202,7 @@ cell(23,9,3,'0,100332')
 charts.rows=lambda path:[dict(r,final_position_error_m=r['end']) for r in rows[125:]]
 drawing=p[328]._p.xpath('.//w:drawing')[0]
 drawing.getparent().replace(drawing,charts.errors().drawing)
-D.core_properties.title='Phối hợp các thao tác chuyển hướng liên tiếp cho robot vi sai trong kho bằng PSTMO'
+D.core_properties.title=p[0].text.replace('\n',' ')
 D.core_properties.subject='Nghiên cứu mô phỏng và phát lại trên đồ thị chuyển hướng'
 D.core_properties.comments=''
 D.save(O/'PSTMO_JOURNAL_VER16_FULL_MANUSCRIPT.docx')

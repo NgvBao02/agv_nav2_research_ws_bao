@@ -18,6 +18,10 @@ def check(folder,ver):
     d=Document(next(folder.glob('PSTMO*.docx')))
     t=[[[c.text.strip() for c in r.cells] for r in table.rows] for table in d.tables]
     assert len(t)==23
+    if ver==16:
+        original=Document(O.parent/'ver12'/'PSTMO_JOURNAL_VER12_FULL_MANUSCRIPT.docx')
+        assert [p.text for p in d.paragraphs[:2]]==[p.text for p in original.paragraphs[:2]]
+        assert d.core_properties.title==original.paragraphs[0].text.replace('\n',' ')
     mismatches=[]
     checked=[]
     def test(i,j,l):

@@ -2,7 +2,8 @@
 
 | Vị trí | Điều chỉnh và lý do |
 |---|---|
-| Tựa và tóm tắt | Nêu việc hai góc cùng dùng một cạnh, lợi ích khi phân bổ phần cạnh, phạm vi tối ưu, kết quả theo nhóm và chi phí phải đổi. Xác định giao thức dừng của dữ liệu chính |
+| Tên bài | Khôi phục nguyên văn tên tiếng Việt và tiếng Anh của VER12. PSTMO được giới thiệu trong phần tóm tắt |
+| Tóm tắt | Nêu việc hai góc cùng dùng một cạnh, lợi ích khi phân bổ phần cạnh, phạm vi tối ưu, kết quả theo nhóm và chi phí phải đổi. Xác định giao thức dừng của dữ liệu chính |
 | I | Tách làm trơn, lựa chọn thao tác và thực thi. Đặt câu hỏi về sự cần thiết của phối hợp và giá trị vận hành. Thu hẹp tính mới vào cấu trúc ghép các phương án đã lọc |
 | II | Trình bày miền hữu hạn và dự phòng trước thuật toán. Làm rõ G², tính chính quy, hai phần cắt, tìm α, điều kiện chuyển động và hình bao. Bổ sung thời gian cục bộ, cách chuẩn hóa điểm, trạng thái quay, truy hồi, quy tắc hòa và giới hạn khi kiểm tra cuối. 16 biểu thức đánh số dạng Office Math |
 | III-A | Phân biệt giới hạn vật lý, cấu hình và kinh nghiệm. Tách khoảng cách bánh hiệu dụng với hình học, hình bao có đệm với danh nghĩa. Ghi điều kiện của Constrained, tiêu chí dừng và các đợt thu bổ sung |
