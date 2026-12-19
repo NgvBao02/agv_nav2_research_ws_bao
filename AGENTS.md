@@ -31,6 +31,13 @@ Không quét hoặc đọc toàn bộ repo trước mỗi task. Bắt đầu b�
 - Sửa robot/mô phỏng: ưu tiên `src/vacuum_robot_gazebo/`.
 - Sửa báo cáo: đọc README trong đúng thư mục báo cáo và script tạo báo cáo
   tương ứng; không mặc định đọc mọi PDF/DOCX.
+- Với [journal ver18](Viet_bao/journal/ver18/README.md), biên tập từ Word
+  ver18 rồi xuất lại PDF. Phân biệt phương án chọn, dấu quay trên đường và
+  đợt xoay đo được. Khi diễn giải 10 dấu, kiểm tra năm lần lặp cùng một
+  đường R04 với NavFn A* và tiêu chí khớp vị trí tại III-H.6.
+- Với [journal ver17](Viet_bao/journal/ver17/README.md), biên tập từ Word
+  ver17, xuất lại PDF và đối chiếu năm báo cáo riêng. Dùng hồ sơ ver16 để
+  kiểm tra số liệu. Giữ 18 hình, 23 bảng và 16 công thức đánh số khi sửa lời văn.
 - Với [journal ver16](Viet_bao/journal/ver16/README.md), đọc báo cáo tái lập.
   Dựng từ Word ver15 và evidence bằng scripts/manuscript.py, đối chiếu bằng
   scripts/check_manuscript.py. Giữ riêng giao thức dừng theo vòng đọc và theo

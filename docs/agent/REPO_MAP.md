@@ -25,7 +25,7 @@ nó trên toàn `src/`; mở thêm phạm vi khi kết quả vượt ra ngoài p
 └── Viet_bao/
     ├── bao_Rev_ecit_2026/               # bản thảo REV-ECIT
     ├── final_bao_ICEEIS/                # bản thảo/bài báo ICEEIS
-    └── journal/                         # bản thảo PSTMO ver12–ver16
+    └── journal/                         # bản thảo PSTMO ver12–ver18
 ```
 
 ## Nguồn sự thật theo chủ đề
@@ -41,6 +41,8 @@ nó trên toàn `src/`; mở thêm phạm vi khi kết quả vượt ra ngoài p
 | World/map                                                   | `src/vacuum_robot_gazebo/worlds/` và `maps/` cùng basename                                                                                                                                                                                                                   |
 | Kết quả dùng để báo cáo                              | `results/README.md`, rồi README/aggregate của đúng cohort                                                                                                                                                                                                                    |
 | Cách dựng báo cáo                                       | README hồ sơ tương ứng và script trong`tools/`                                                                                                                                                                                                                             |
+| Journal ver18 | [Word, PDF và đối chiếu dấu quay](../../Viet_bao/journal/ver18/README.md). Biên tập từ Word ver18, đối chiếu số liệu với hồ sơ ver16. |
+| Journal ver17 | [Word, PDF và năm báo cáo biên tập](../../Viet_bao/journal/ver17/README.md). Biên tập từ Word ver17, đối chiếu dữ liệu và giao thức với hồ sơ ver16. |
 | Journal ver16 | [Hồ sơ kiểm toán](../../Viet_bao/journal/ver16/README.md), Word ver15, scripts/manuscript.py, evidence và ba bộ bổ sung trong results. Phân biệt giao thức v1 và v2. |
 | Journal ver15 | [README ver15](../../Viet_bao/journal/ver15/README.md), Word ver12 và ver13, `tools/build_journal_full_v15.py` cùng các hàm vẽ của ver14. Đủ 18 hình theo ver12, kiểm tra nguồn trong `verification.json`. |
 | Journal ver14                                               | [README ver14](../../Viet_bao/journal/ver14/README.md), Word ver13 và `tools/build_journal_full_v14.py`. Năm hình DrawingML dùng hình học PSTMO, bản đồ, dữ liệu khảo sát và bộ lặp.                                                                              |

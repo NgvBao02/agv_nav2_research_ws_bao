@@ -243,6 +243,12 @@ ros2 launch vacuum_robot_gazebo check_urdf.launch.py
   [hồ sơ dữ liệu](docs/warehouse_cross_aisles_5_routes/README.md).
 - Dàn ý journal đã tái cấu trúc theo RQ, phương pháp, thống kê và threats to
   validity: [`Viet_bao/journal/dan_y/ver2/`](Viet_bao/journal/dan_y/ver2/).
+- [Journal ver18](Viet_bao/journal/ver18/README.md) gồm bản Word và PDF đã
+  biên tập từ VER17, phân biệt phương án chuyển hướng, đường tham chiếu và
+  chuyển động thực thi, kèm đối chiếu vị trí quay trên R04.
+- [Journal ver17](Viet_bao/journal/ver17/README.md) gồm bản Word và PDF đã
+  biên tập từ VER16, kèm năm báo cáo về lập luận, câu văn, đối chiếu thay đổi,
+  thuật ngữ và các câu hỏi khoa học còn mở. Dữ liệu và thuật toán giữ nguyên.
 - [Journal ver16](Viet_bao/journal/ver16/README.md) có bản thảo Word và PDF,
   kiểm toán PSTMO, kiểm tra lại 375 lượt lịch sử, phát lại lựa chọn chuỗi và
   ba bộ mô phỏng bổ sung. Xem [quy trình tái lập](Viet_bao/journal/ver16/EXPERIMENT_REPRODUCIBILITY.md).
